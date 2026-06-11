@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 윤리 다국어 체크리스트 App</title>
+    <!-- Tailwind CSS for stunning visual UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for global clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons (sound, checkmarks, download) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for celebrating ethical oath completion -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        }
+        /* Custom scrollbar for beautiful lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- App Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-100 flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold text-slate-900 leading-tight">AI Instructor Suite</h1>
+                    <p class="text-xs text-indigo-600 font-medium tracking-wide">Multi-Language Ethics Oath</p>
+                </div>
+            </div>
+            <!-- Global Language selector dropdown with modern styling -->
+            <div class="relative">
+                <select id="langSelect" onchange="changeLanguage(this.value)" class="appearance-none bg-slate-100 border border-slate-200 hover:border-indigo-400 text-slate-800 py-1.5 pl-3 pr-8 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all cursor-pointer">
+                    <option value="ko">🇰🇷 한국어</option>
+                    <option value="vi">🇻🇳 Tiếng Việt</option>
+                    <option value="zh">🇨🇳 中文</option>
+                    <option value="km">🇰🇭 ភាសាខ្មែរ</option>
+                    <option value="ja">🇯🇵 日本語</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="mn">🇲🇳 Монгол</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-grow">
+        <!-- Interactive Intro Banner (Collaspible / educational) -->
+        <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-2xl p-6 text-white shadow-xl mb-6 relative overflow-hidden">
+            <div class="absolute -right-8 -bottom-8 text-white opacity-10 text-9xl font-bold">AI</div>
+            <div class="relative z-10">
+                <span id="badgeText" class="bg-indigo-500/30 text-indigo-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-indigo-400/20">Learning Guide</span>
+                <h2 id="mainTitle" class="text-2xl font-extrabold mt-3 mb-2">생성형 AI 교수·학습 활용 기본 원칙</h2>
+                <p id="mainDesc" class="text-indigo-100/90 text-sm leading-relaxed max-w-2xl mb-4">
+                    교수자와 학습자는 AI 윤리를 깊이 인지하고 상호 신뢰 하에 기술을 지혜롭게 사용해야 합니다. AI 공부 시작 전, 아래 체크리스트를 모국어로 읽고 약속해 주세요!
+                </p>
+                <!-- Accordion Toggle Button for details -->
+                <button onclick="togglePrinciples()" class="inline-flex items-center space-x-2 text-xs text-indigo-300 hover:text-white font-semibold transition-colors focus:outline-none">
+                    <span id="principlesToggleBtn">💡 기본 교수·학습 원칙 모두 보기 (자세히)</span>
+                    <i id="principlesToggleIcon" class="fa-solid fa-chevron-down transition-transform"></i>
+                </button>
+            </div>
+            
+            <!-- Expanded Principles Panel -->
+            <div id="principlesPanel" class="hidden mt-4 pt-4 border-t border-indigo-700/50 text-xs text-indigo-100/80 space-y-2 leading-relaxed">
+                <p id="p1">• 1. 교수자와 학습자는 생성형 AI의 교수·학습 활용 방안에 대해 논의하고 합의된 사항을 준수해야 한다.</p>
+                <p id="p2">• 2. 교수자와 학습자는 AI가 생성한 결과물을 비판적으로 검토하고, 편향성과 오류 가능성을 인지하며, 윤리적으로 책임감을 가지고 활용해야 한다.</p>
+                <p id="p3">• 3. 교수자와 학습자는 생성형 AI의 작동 원리와 특성을 이해하고, 교수·학습 상황에 적합한 활용 방안을 탐구하여 효과적으로 활용해야 한다.</p>
+                <p id="p4">• 4. 교수자와 학습자는 인공지능 활용이 학교의 가치와 교육목표에 부합하는지 논의하고, 사회와 학문 공동체 발전에 기여할 수 있는 방안을 모색해야 한다.</p>
+                <p id="p5">• 5. 교수자와 학습자는 지속적으로 AI 리터러시 역량을 개발함으로써 교수·학습 질 개선을 위한 노력에 동참해야 한다.</p>
+            </div>
+        </div>
+
+        <!-- Progress Tracker Card -->
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg border border-emerald-100">
+                    <span id="completedCount">0</span>/7
+                </div>
+                <div>
+                    <h3 id="progressTitle" class="text-sm font-bold text-slate-900">학습 약속 진행률</h3>
+                    <p id="progressDesc" class="text-xs text-slate-500">7개의 윤리 항목을 모두 터치해서 완료해 주세요.</p>
+                </div>
+            </div>
+            <div class="w-full sm:w-1/2">
+                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                    <div id="progressBar" class="bg-emerald-500 h-full w-0 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checklist Interactive Area -->
+        <div class="space-y-4" id="checklistContainer">
+            <!-- Checklist items will be dynamically injected here to ensure easy scaling and language localization -->
+        </div>
+
+        <!-- Name & Digital Signature Card -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mt-6">
+            <h3 id="pledgeFormTitle" class="text-lg font-bold text-slate-900 mb-2 flex items-center space-x-2">
+                <span class="text-indigo-600"><i class="fa-solid fa-pen-nib"></i></span>
+                <span>서약 및 전자 서명 (Digital Oath)</span>
+            </h3>
+            <p id="pledgeFormDesc" class="text-xs text-slate-500 mb-4">아래에 한글 혹은 모국어로 성함을 적고 서명란에 직접 손가락이나 마우스로 서명해 주세요.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Name input -->
+                <div>
+                    <label id="labelName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">학습자 이름 / Name</label>
+                    <input type="text" id="learnerName" oninput="checkCompletion()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all" placeholder="Name">
+                    <div class="mt-4 p-4 bg-amber-50 rounded-xl border border-amber-100 text-amber-800 text-xs leading-relaxed">
+                        <span class="font-bold">⚠️ <span id="warningTitle">안내</span></span><br>
+                        <span id="warningText">본 체크리스트의 서명은 귀하가 생성형 AI를 사용하면서 모든 윤리 규정을 수락하며 결과물에 책임감을 가질 것을 서약함을 나타냅니다.</span>
+                    </div>
+                </div>
+                <!-- Canvas Signature -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label id="labelSignature" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">서명 / Signature</label>
+                        <button type="button" onclick="clearSignature()" class="text-xs text-red-500 hover:text-red-700 font-medium transition-colors flex items-center space-x-1">
+                            <i class="fa-solid fa-eraser"></i> <span id="btnReset">다시 그리기</span>
+                        </button>
+                    </div>
+                    <div class="relative w-full aspect-[4/2] bg-slate-50 border border-slate-200 rounded-xl overflow-hidden cursor-crosshair">
+                        <canvas id="signaturePad" class="w-full h-full block bg-slate-50"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Interactive Buttons -->
+            <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+                <button type="button" onclick="resetApp()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition-all focus:outline-none">
+                    <span id="btnCancel">다시 작성하기</span>
+                </button>
+                <button id="btnSubmit" type="button" disabled onclick="submitOath()" class="w-full sm:w-auto px-8 py-2.5 bg-slate-300 text-slate-500 rounded-xl font-bold text-sm shadow-md transition-all cursor-not-allowed focus:outline-none">
+                    <i class="fa-solid fa-shield-halved mr-1.5"></i> <span id="btnAgree">동의함 & 서약 완료</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-2">
+            <p id="footerCopyright">© 2026 AI 강사 포털 및 다문화가족지원센터 연계 시스템. All Rights Reserved.</p>
+            <p id="footerSub">이주여성들이 디지털 격차 및 언어 소외 없이 투명하고 윤리적으로 인공지능을 다룰 수 있도록 지원합니다.</p>
+        </div>
+    </footer>
+
+    <!-- Modal: Oath Certificate Panel (Popup when completed) -->
+    <div id="certModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-50 overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl border-4 border-double border-indigo-100 my-8 transition-transform duration-300 scale-95" id="certContainer">
+            <!-- Elegant Frame design inside certificate -->
+            <div class="border-2 border-indigo-900/10 p-6 rounded-xl relative overflow-hidden bg-slate-50/50">
+                <div class="text-center">
+                    <span class="text-4xl">🏆</span>
+                    <h3 id="certTitle" class="text-2xl font-extrabold text-slate-900 mt-2 mb-1">AI 윤리 수칙 이수증</h3>
+                    <p id="certSub" class="text-xs text-indigo-600 uppercase font-bold tracking-widest mb-6">Certificate of AI Ethics Oath</p>
+                </div>
+                
+                <div class="space-y-4 my-6 text-sm text-slate-700 leading-relaxed text-center">
+                    <p id="certBody1" class="text-base font-medium">위 학습자 <span id="certNameDisplay" class="text-indigo-600 font-bold border-b-2 border-indigo-200 px-2 text-lg">홍길동</span> 님은</p>
+                    <p id="certBody2" class="px-4">다문화가정 이주여성 AI 교육 프로그램의 <strong class="text-indigo-900">‘생성형 AI 현명한 활용법 학습자 체크리스트’</strong>의 모든 핵심 가치와 책임 수칙에 동의하고 성실히 지킬 것을 약속하였습니다.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 border-t border-slate-200/80 pt-6 mt-6 items-center">
+                    <div class="text-center border-r border-slate-200">
+                        <p id="certLabelDate" class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">이수 날짜 / Date</p>
+                        <p id="certDateDisplay" class="text-xs font-semibold text-slate-700 mt-1">2026.06.02</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <p id="certLabelSign" class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-1">학습자 서명 / Signature</p>
+                        <div class="w-24 h-12 border border-dashed border-slate-200 rounded bg-white flex items-center justify-center overflow-hidden">
+                            <img id="signatureImage" src="" alt="Signature" class="max-w-full max-h-full object-contain">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <p id="certIssuer" class="text-xs font-bold text-slate-500">생성형 AI 교수·학습 안전센터</p>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center gap-3 mt-6 justify-center">
+                <button type="button" onclick="window.print()" class="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition-all shadow-md shadow-indigo-100 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-print"></i> <span id="btnPrint">이수증 인쇄 / PDF 저장</span>
+                </button>
+                <button type="button" onclick="closeCertModal()" class="w-full sm:w-auto px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition-all flex items-center justify-center">
+                    <span id="btnClose">닫기</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Scripting -->
+    <script>
+        // Universal translations dictionary for perfect mapping of 7 languages
+        const translations = {
+            ko: {
+                badgeText: "학습자 가이드",
+                mainTitle: "생성형 AI 교수·학습 활용 기본 원칙",
+                mainDesc: "교수자와 학습자는 AI 윤리를 깊이 인지하고 상호 신뢰 하에 기술을 지혜롭게 사용해야 합니다. AI 공부 시작 전, 아래 체크리스트를 모국어로 읽고 약속해 주세요!",
+                principlesToggleBtnShow: "💡 기본 교수·학습 원칙 모두 보기 (자세히)",
+                principlesToggleBtnHide: "💡 기본 교수·학습 원칙 접기",
+                p1: "• 1. 교수자와 학습자는 생성형 AI의 교수·학습 활용 방안에 대해 논의하고 합의된 사항을 준수해야 한다.",
+                p2: "• 2. 교수자와 학습자는 AI가 생성한 결과물을 비판적으로 검토하고, 편향성과 오류 가능성을 인지하며, 윤리적으로 책임감을 가지고 활용해야 한다.",
+                p3: "• 3. 교수자와 학습자는 생성형 AI의 작동 원리와 특성을 이해하고, 교수·학습 상황에 적합한 활용 방안을 탐구하여 효과적으로 활용해야 한다.",
+                p4: "• 4. 교수자와 학습자는 인공지능 활용이 학교의 가치와 교육목표에 부합하는지 논의하고, 사회와 학문 공동체 발전에 기여할 수 있는 방안을 모색해야 한다.",
+                p5: "• 5. 교수자와 학습자는 지속적으로 AI 리터러시 역량을 개발함으로써 교수·학습 질 개선을 위한 노력에 동참해야 한다.",
+                progressTitle: "학습 약속 진행률",
+                progressDesc: "7개의 윤리 항목을 모두 터치해서 완료해 주세요.",
+                pledgeFormTitle: "서약 및 전자 서명 (Digital Oath)",
+                pledgeFormDesc: "아래에 한글 혹은 모국어로 성함을 적고 서명란에 직접 손가락이나 마우스로 서명해 주세요.",
+                labelName: "학습자 이름 / Name",
+                warningTitle: "안내",
+                warningText: "본 체크리스트의 서명은 귀하가 생성형 AI를 사용하면서 모든 윤리 규정을 수락하며 결과물에 책임감을 가질 것을 서약함을 나타냅니다.",
+                labelSignature: "서명 / Signature",
+                btnReset: "다시 그리기",
+                btnCancel: "다시 작성하기",
+                btnAgree: "동의함 & 서약 완료",
+                footerCopyright: "© 2026 AI 강사 포털 및 다문화가족지원센터 연계 시스템. All Rights Reserved.",
+                footerSub: "이주여성들이 디지털 격차 및 언어 소외 없이 투명하고 윤리적으로 인공지능을 다룰 수 있도록 지원합니다.",
+                certTitle: "AI 윤리 수칙 이수증",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "위 학습자 [NAME] 님은",
+                certBody2: "다문화가정 이주여성 AI 교육 프로그램의 ‘생성형 AI 현명한 활용법 학습자 체크리스트’의 모든 핵심 가치와 책임 수칙에 동의하고 성실히 지킬 것을 약속하였습니다.",
+                certLabelDate: "이수 날짜 / Date",
+                certLabelSign: "학습자 서명 / Signature",
+                certIssuer: "생성형 AI 교수·학습 안전센터",
+                btnPrint: "이수증 인쇄 / PDF 저장",
+                btnClose: "닫기",
+                items: [
+                    { id: "01", tag: "활용 기준 준수", title: "지침 준수하기", text: "생성형 AI 활용 시 교수자가 제시한 지침을 숙지하고, 수업 활동이나 과제 수행에서 이를 준수합니다." },
+                    { id: "02", tag: "학습보조 활용", title: "지능적인 보조로만 쓰기", text: "학습 활동의 의미와 가치를 이해하고, 이를 훼손하지 않는 범위에서 학습 목표 달성을 위한 보조 도구로 생성형 AI를 활용합니다." },
+                    { id: "03", tag: "결과물 책임성", title: "내 결과물 책임지기", text: "생성형 AI 활용 시 발생할 수 있는 사회적·윤리적 이슈를 이해하고, 그 결과물에 대한 책임이 학습자 본인에게 있음을 인지합니다." },
+                    { id: "04", tag: "사실 검증 및 확인", title: "가짜 정보 검증하기", text: "생성형 AI가 생성한 결과물에 잘못된 정보가 포함되어 있는지 확인하고, 신뢰할 수 있는 출처를 통해 사실을 검증합니다." },
+                    { id: "05", tag: "학문적 진실성 준수", title: "AI 출처 명확히 쓰기", text: "생성형 AI를 활용하여 산출된 자료에 대해서는 출처와 생성 방법, 활용 범위 등을 명확하게 표시합니다." },
+                    { id: "06", tag: "자기주도적 활용", title: "내 생각 반영하여 활용하기", text: "생성형 AI를 사용할 때 결과물을 무비판적으로 수용하기보다는 분석적으로 검토하고 자신만의 관점을 반영하여 능동적으로 사고합니다." },
+                    { id: "07", tag: "오남용 방지", title: "지나치게 의존하지 않기", text: "생성형 AI의 단점과 한계를 알고, 학습 및 중요한 의사결정을 위해 생성형 AI에 지나치게 의존하지 않도록 주의합니다." }
+                ]
+            },
+            vi: {
+                badgeText: "HƯỚNG DẪN NGƯỜI HỌC",
+                mainTitle: "Nguyên tắc cơ bản khi dùng Generative AI",
+                mainDesc: "Giảng viên và người học phải hiểu rõ về đạo đức AI và tin tưởng lẫn nhau để sử dụng công nghệ thông minh. Vui lòng đọc kỹ danh sách dưới đây bằng tiếng mẹ đẻ và ký cam kết nhé!",
+                principlesToggleBtnShow: "💡 Xem tất cả nguyên tắc chi tiết",
+                principlesToggleBtnHide: "💡 Ẩn nguyên tắc cơ bản",
+                p1: "• 1. Giảng viên và người học cùng bàn thảo, tuân thủ các điều khoản đã cam kết về dùng AI.",
+                p2: "• 2. Người học cần kiểm tra phản biện lỗi và tính phiến diện của AI, chịu trách nhiệm sử dụng có đạo đức.",
+                p3: "• 3. Tìm hiểu nguyên lý hoạt động của AI tạo sinh để sử dụng hiệu quả, chính xác trong bối cảnh học tập.",
+                p4: "• 4. Thảo luận sự phù hợp của việc dùng AI với mục tiêu giáo dục, hướng tới phát triển chung.",
+                p5: "• 5. Không ngừng tự phát triển năng lực số (AI literacy) để góp phần cải tiến chất lượng giảng dạy.",
+                progressTitle: "Tiến trình Cam kết",
+                progressDesc: "Vui lòng nhấp chọn để tích đủ cả 7 điều khoản đạo đức.",
+                pledgeFormTitle: "Cam kết & Ký điện tử",
+                pledgeFormDesc: "Ghi đầy đủ họ tên bằng tiếng Việt hoặc tiếng Hàn và ký tên vào bảng ký bằng ngón tay.",
+                labelName: "Họ và Tên / Name",
+                warningTitle: "Lưu ý",
+                warningText: "Chữ ký dưới đây xác nhận việc bạn chấp nhận tất cả quy định đạo đức và tự chịu trách nhiệm về sản phẩm làm ra khi dùng AI.",
+                labelSignature: "Chữ ký / Signature",
+                btnReset: "Xóa làm lại",
+                btnCancel: "Nhập lại từ đầu",
+                btnAgree: "Đồng ý & Hoàn thành Cam kết",
+                footerCopyright: "© 2026 AI Instructor Portal. All Rights Reserved.",
+                footerSub: "Hỗ trợ phụ nữ di cư không bị rào cản ngôn ngữ và tự tin làm chủ công nghệ trí tuệ nhân tạo một cách văn minh.",
+                certTitle: "Chứng nhận Cam kết Đạo đức AI",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "Người học: [NAME]",
+                certBody2: "Đã hoàn thành và đồng ý với tất cả điều khoản cốt lõi trong 'Bản danh sách tự kiểm tra việc sử dụng AI một cách thông minh' dành cho phụ nữ di cư đa văn hóa.",
+                certLabelDate: "Ngày hoàn thành / Date",
+                certLabelSign: "Chữ ký học viên / Signature",
+                certIssuer: "Trung tâm Giáo dục An toàn Generative AI",
+                btnPrint: "In chứng nhận / Lưu PDF",
+                btnClose: "Đóng lại",
+                items: [
+                    { id: "01", tag: "Tuân thủ tiêu chuẩn sử dụng", title: "Tuân thủ hướng dẫn của giảng viên", text: "Khi sử dụng AI tạo sinh, người học cần nắm rõ hướng dẫn của giáo viên và tuân thủ các hướng dẫn đó trong hoạt động lớp học hoặc làm bài tập." },
+                    { id: "02", tag: "Sử dụng làm công cụ hỗ trợ", title: "Sử dụng làm công cụ bổ trợ học tập", text: "Hiểu ý nghĩa và giá trị của hoạt động học tập, sử dụng AI tạo sinh như một công cụ hỗ trợ để đạt mục tiêu học tập trong phạm vi không làm ảnh hưởng đến giá trị đó." },
+                    { id: "03", tag: "Trách nhiệm với kết quả", title: "Có trách nhiệm với kết quả", text: "Hiểu các vấn đề xã hội và đạo đức có thể phát sinh khi sử dụng AI tạo sinh, đồng thời nhận thức được trách nhiệm đối với kết quả đó thuộc về chính người học." },
+                    { id: "04", tag: "Xác minh thực tế", title: "Xác minh thực tế kết quả", text: "Kiểm tra xem kết quả do AI tạo sinh tạo ra có chứa thông tin sai lệch hay không, và kiểm chứng sự thật thông qua các nguồn đáng tin cậy." },
+                    { id: "05", tag: "Tuân thủ tính trung thực", title: "Ghi rõ nguồn AI sử dụng", text: "Đối với các tài liệu được tạo ra bằng cách sử dụng AI tạo sinh, phải ghi rõ nguồn gốc, phương pháp tạo và phạm vi sử dụng." },
+                    { id: "06", tag: "Sử dụng chủ động", title: "Tự chủ tư duy phân tích", text: "Khi sử dụng AI tạo sinh, không tiếp thu kết quả một cách thụ động mà cần xem xét phân tích và phản ánh quan điểm cá nhân để tư duy chủ động." },
+                    { id: "07", tag: "Ngăn ngừa lạm dụng", title: "Tránh phụ thuộc quá mức", text: "Hiểu rõ nhược điểm và giới hạn của AI tạo sinh, lưu ý không phụ thuộc quá mức vào AI trong việc học và đưa ra các quyết định quan trọng." }
+                ]
+            },
+            zh: {
+                badgeText: "学习者指南",
+                mainTitle: "生成式AI教学与学习基本原则",
+                mainDesc: "教师和学生应深刻理解AI伦理，在相互信任的基础上智慧地使用该技术。在开始学习AI之前，请用您的母语认真阅读并签署以下承诺书！",
+                principlesToggleBtnShow: "💡 查看详细基本教学与学习原则",
+                principlesToggleBtnHide: "💡 收起基本教学原则",
+                p1: "• 1. 师生应当就生成式AI在教学中的应用方案进行讨论，并遵守共同达成的共识。",
+                p2: "• 2. 师生应当批判性地审查AI生成的成果，意识到偏见和错误的可能，并带着道德责任感去使用它。",
+                p3: "• 3. 理解生成式AI的原理及特点，积极探索符合具体教学情境的使用方法。",
+                p4: "• 4. 讨论人工智能的使用是否符合学校的价值和教育目标，探寻促进社会及学术共同体发展的方案。",
+                p5: "• 5. 师生要不断开发AI素养（AI Literacy）能力，共同努力提高教与学的质量。",
+                progressTitle: "学习承诺进度条",
+                progressDesc: "请轻触勾选所有 7 项伦理守则以完成确认。",
+                pledgeFormTitle: "誓约与数字电子签名",
+                pledgeFormDesc: "请在下方用中文或韩文填写您的名字，并在手写区域直接用手指或鼠标签名。",
+                labelName: "学习者姓名 / Name",
+                warningTitle: "说明",
+                warningText: "在此签署本承诺书，即代表您理解并同意在使用生成式AI时遵守所有的伦理规范，并自愿对产出的结果承担责任。",
+                labelSignature: "签名 / Signature",
+                btnReset: "重置签名",
+                btnCancel: "重新填写",
+                btnAgree: "我同意并提交承诺",
+                footerCopyright: "© 2026 AI 讲师协同门户. All Rights Reserved.",
+                footerSub: "旨在支持多文化移民女性零障碍接触和善用人工智能技术，维护学术诚信与科技道德。",
+                certTitle: "AI 伦理学术承诺书",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "学习者：[NAME] 先生/女士",
+                certBody2: "已经顺利完成并认可多文化女性AI教育项目中的‘生成式AI明智使用学习者自查表’。特此承诺遵守所有伦理价值与规则。",
+                certLabelDate: "签署日期 / Date",
+                certLabelSign: "学习者手迹 / Signature",
+                certIssuer: "生成式 AI 安全教学管理中心",
+                btnPrint: "打印证书 / 保存 PDF",
+                btnClose: "关闭",
+                items: [
+                    { id: "01", tag: "遵守使用标准", title: "遵守教师指导方针", text: "使用生成式AI时，应熟知教师提出的指南，并在课堂活动或完成作业时予以遵守。" },
+                    { id: "02", tag: "辅助学习", title: "仅作为学习辅助手段", text: "理解学习活动的意义与价值，在不损害其价值的范围内，将生成式AI作为实现学习目标的辅助工具。" },
+                    { id: "03", tag: "对结果负责", title: "对自己产生的内容负责", text: "理解使用生成式AI时可能引起的社会与道德问题，并明确认识到对该结果的责任在于学习者本人。" },
+                    { id: "04", tag: "事实核实与验证", title: "辨别核实虚假信息", text: "确认生成式AI生成的结果中是否包含错误信息，并通过可靠的来源验证事实。" },
+                    { id: "05", tag: "遵守学术诚信", title: "明确标注AI引用出处", text: "对于利用生成式AI产出的资料，应明确标明出处、生成方法及使用范围。" },
+                    { id: "06", tag: "自主导向使用", title: "融入个人观点批判接受", text: "使用生成式AI时，与其盲目接受结果，不如进行分析性审查，并结合自己的观点进行主动思考。" },
+                    { id: "07", tag: "防止误用与滥用", title: "绝不产生过度依赖", text: "了解生成式AI的缺点与局限性，注意不要过度依赖生成式AI来进行学习和重要决策。" }
+                ]
+            },
+            km: {
+                badgeText: "ណែនាំអ្នកសិក្សា",
+                mainTitle: "គោលការណ៍គ្រឹះនៃការប្រើប្រាស់ Generative AI",
+                mainDesc: "គ្រូបង្រៀននិងអ្នកសិក្សាត្រូវយល់ដឹងច្បាស់ពីសីលធម៌ AI និងសហការគ្នាប្រើប្រាស់វាដោយឆ្លាតវៃ។ សូមអានបញ្ជីត្រួតពិនិត្យជាភាសាជាតិរបស់អ្នក រួចធ្វើការសន្យា!",
+                principlesToggleBtnShow: "💡 មើលគោលការណ៍សិក្សាលម្អិតទាំងអស់",
+                principlesToggleBtnHide: "💡 បិទគោលការណ៍សិក្សា",
+                p1: "• 1. គ្រូនិងសិស្សត្រូវពិភាក្សាគ្នាពីវិធីប្រើប្រាស់ AI និងគោរពកិច្ចព្រមព្រៀង។",
+                p2: "• 2. ត្រូវត្រួតពិនិត្យលទ្ធផល AI ដោយការគិតពិចារណា រួចទទួលខុសត្រូវលើការប្រើប្រាស់របស់ខ្លួន។",
+                p3: "• 3. ស្វែងយល់ពីរបៀបដំណើរការរបស់ AI ដើម្បីប្រើប្រាស់ឲ្យសមស្របនឹងមេរៀនសិក្សា។",
+                p4: "• 4. ពិភាក្សាថាតើការប្រើប្រាស់ AI ស្របតាមគោលដៅអប់រំ និងការអភិវឌ្ឍរួមឬទេ។",
+                p5: "• 5. បន្តអភិវឌ្ឍសមត្ថភាពយល់ដឹងពី AI (AI literacy) ដើម្បីបង្កើនគុណភាពនៃការរៀនសូត្រ។",
+                progressTitle: "វឌ្ឍនភាពការសន្យា",
+                progressDesc: "សូមចុចជ្រើសរើសចំនុចសីលធម៌ទាំង៧ ឲ្យបានគ្រប់គ្រាន់។",
+                pledgeFormTitle: "ការសន្យា និងការចុះហត្ថលេខាឌីជីថល",
+                pledgeFormDesc: "សូមសរសេរឈ្មោះពេញជាភាសាខ្មែរឬកូរ៉េ រួចគូរហត្ថលេខាដោយផ្ទាល់ដៃរបស់អ្នក។",
+                labelName: "ឈ្មោះអ្នកសិក្សា / Name",
+                warningTitle: "ការណែនាំ",
+                warningText: "ការចុះហត្ថលេខានេះបញ្ជាក់ថាអ្នកយល់ព្រមតាមច្បាប់សីលធម៌ទាំងអស់ និងទទួលខុសត្រូវរាល់លទ្ធផលដែលកើតចេញពីការប្រើប្រាស់ AI។",
+                labelSignature: "ហត្ថលេខា / Signature",
+                btnReset: "គូរឡើងវិញ",
+                btnCancel: "សរសេរឡើងវិញ",
+                btnAgree: "យល់ព្រម និងបញ្ចប់ការសន្យា",
+                footerCopyright: "© 2026 AI Instructor Portal. All Rights Reserved.",
+                footerSub: "ជួយគាំទ្រស្ត្រីចំណាកស្រុកពហុវប្បធម៌ឲ្យទទួលបានចំណេះដឹងផ្នែកបច្ចេកវិទ្យា AI ដោយស្មើភាពគ្នា និងប្រកបដោយក្រមសីលធម៌។",
+                certTitle: "វិញ្ញាបនបត្រសន្យាសីលធម៌ AI",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "ឈ្មោះអ្នកសិក្សា៖ [NAME]",
+                certBody2: "បានយល់ព្រមទាំងស្រុងលើបញ្ជីត្រួតពិនិត្យសម្រាប់ការប្រើប្រាស់ AI របស់ស្ត្រីចំណាកស្រុកពហុវប្បធម៌ និងប្តេជ្ញាអនុវត្តតាមដោយស្មោះត្រង់។",
+                certLabelDate: "ថ្ងៃខែឆ្នាំចេញ / Date",
+                certLabelSign: "ហត្ថលេខាអ្នកសិក្សា / Signature",
+                certIssuer: "មជ្ឈមណ្ឌលសុវត្ថិភាពអប់រំ Generative AI",
+                btnPrint: "បោះពុម្ព / រក្សាទុកជា PDF",
+                btnClose: "បិទ",
+                items: [
+                    { id: "01", tag: "ការគោរពតាមស្តង់ដារប្រើប្រាស់", title: "គោរពតាមការណែនាំរបស់គ្រូ", text: "នៅពេលប្រើប្រាស់កម្មវិធី AI បង្កើត ត្រូវស្វែងយល់ឱ្យបានច្បាស់ពីការណែនាំរបស់គ្រូ និងគោរពតាមការណែនាំនោះក្នុងការសិក្សា ឬការធ្វើកិច្ចការសាលា។" },
+                    { id: "02", tag: "ការប្រើប្រាស់ជាជំនួយការសិក្សា", title: "ប្រើប្រាស់ជាឧបករណ៍ជំនួយការសិក្សា", text: "ស្វែងយល់ពីអត្ថន័យ និងតម្លៃនៃសកម្មភាពសិក្សា ហើយប្រើប្រាស់ AI បង្កើតជាឧបករណ៍ជំនួយដើម្បីសម្រេចបានគោលដៅសិក្សា ដោយមិនធ្វើឱ្យប៉ះពាល់ដល់តម្លៃទាំងនោះ។" },
+                    { id: "03", tag: "ការទទួលខុសត្រូវលើលទ្ធផល", title: "ទទួលខុសត្រូវលើលទ្ធផលរបស់ខ្លួន", text: "យល់ដឹងពីបញ្ហាសង្គម និងសីលធម៌ដែលអាចកើតមានឡើងនៅពេលប្រើប្រាស់ AI បង្កើត ហើយទទួលស្គាល់ថាការទទួលខុសត្រូវលើលទ្ធផលគឺស្ថិតនៅលើខ្លួនអ្នកសិក្សាផ្ទាល់។" },
+                    { id: "04", tag: "ការផ្ទៀងផ្ទាត់ការពិត", title: "ត្រួតពិនិត្យនិងផ្ទៀងផ្ទាត់ការពិត", text: "ពិនិត្យមើលថាតើលទ្ធផលដែលបង្កើតដោយ AI មានព័ត៌មានមិនត្រឹមត្រូវដែរឬទេ ហើយផ្ទៀងផ្ទាត់ការពិតតាមរយៈប្រភពដែលអាចទុកចិត្តបាន។" },
+                    { id: "05", tag: "ការគោរពភាពស្មោះត្រង់ក្នុងការសិក្សា", title: "បញ្ជាក់ពីប្រភព AI ឲ្យបានច្បាស់", text: "ចំពោះទិន្នន័យដែលទទួលបានពីការប្រើប្រាស់ AI បង្កើត ត្រូវបញ្ជាក់ឱ្យបានច្បាស់លាស់ពីប្រភព វិធីសាស្ត្របង្កើត និងវិសាលភាពនៃការប្រើប្រាស់។" },
+                    { id: "06", tag: "ការប្រើប្រាស់ដោយម្ចាស់ការ", title: "វិភាគលទ្ធផលតាមគំនិតផ្ទាល់ខ្លួន", text: "នៅពេលប្រើប្រាស់ AI បង្កើត មិនត្រូវទទួលយកលទ្ធផលដោយគ្មានการពិចារណានោះទេ ប៉ុន្តែត្រូវពិនិត្យវិភាគ និងឆ្លុះបញ្ចាំងពីទស្សនៈផ្ទាល់ខ្លួនដើម្បីគិតដោយម្ចាស់ការ។" },
+                    { id: "07", tag: "ការការពារការប្រើប្រាស់ខុស", title: "កុំពឹងផ្អែកលើ AI ហួសកម្រិត", text: "ស្គាល់ពីគុណវិបត្តិ និងកម្រិតកំណត់នៃ AI បង្កើត ហើយប្រុងប្រយ័ត្នកុំពឹងផ្អែកខ្លាំងពេកលើ AI សម្រាប់ការសិក្សា និងការសម្រេចចិត្តសំខាន់ៗ។" }
+                ]
+            },
+            ja: {
+                badgeText: "学習者ガイド",
+                mainTitle: "生成AI教授・学習活用基本原則",
+                mainDesc: "指導者と学習者は、AI倫理を深く認識し、相互信頼のもとで技術を賢く利用する必要があります。AI学習を始める前に、母国語で以下のチェックリストを読んで誓約してください！",
+                principlesToggleBtnShow: "💡 基本教授・学習原則の全表示",
+                principlesToggleBtnHide: "💡 基本原則を折りたたむ",
+                p1: "• 1. 指導者と学習者は、生成AIの適切な学習方法について議論し、合意事項を遵守する。",
+                p2: "• 2. 指導者と学習者は、AIの生成物を批判的に検討し、倫理的責任を持って活用する。",
+                p3: "• 3. 生成AIの特性や原理を正しく理解し、授業活動に適した活用方法を探求する。",
+                p4: "• 4. AIの利用が教育目標に合致しているか確認し、学術共同体の発展に貢献する。",
+                p5: "• 5. 継続的にAIリテラシー能力を開発し、学習の質の改善に協力する。",
+                progressTitle: "誓約進捗率",
+                progressDesc: "7つの項目をすべてタップして確認を完了してください。",
+                pledgeFormTitle: "署名および電子誓約",
+                pledgeFormDesc: "以下に日本語または韓国語でお名前を記入し、署名欄に指やマウスで直接署名してください。",
+                labelName: "学習者氏名 / Name",
+                warningTitle: "ご案内",
+                warningText: "このチェックリストへの署名は、あなたが生成AIを使用する上で、すべての倫理規定を順守し、出力された結果に自己責任を持つことを誓約したことを意味します。",
+                labelSignature: "署名 / Signature",
+                btnReset: "書き直す",
+                btnCancel: "入力をリセット",
+                btnAgree: "同意して誓約完了",
+                footerCopyright: "© 2026 AI Instructor Portal. All Rights Reserved.",
+                footerSub: "多文化家族の移住女性たちがデジタル格差なく、主体的にAIを活用できる環境を支援します。",
+                certTitle: "AI倫理誓約修了証",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "学習者：[NAME] 殿",
+                certBody2: "多文化女性向けAI教育プログラムにおける「生成AIの賢い活用のための学習者チェックリスト」のすべての倫理規定に同意し、誠実に遵守することを誓約しました。",
+                certLabelDate: "誓約日 / Date",
+                certLabelSign: "学習者署名 / Signature",
+                certIssuer: "生成AI安全教授・学習推進センター",
+                btnPrint: "修了証印刷 / PDF保存",
+                btnClose: "閉じる",
+                items: [
+                    { id: "01", tag: "利用基準の遵守", title: "指導者のガイドライン遵守", text: "生成AIの利用時、指導者が提示したガイドラインを熟知し、授業活動や課題遂行においてこれを遵守する。" },
+                    { id: "02", tag: "学習補助としての利用", title: "学習補助ツールとしての使用", text: "学習活動の意味と価値を理解し、それを損なわない範囲で、学習目標達成のための補助ツールとして生成AIを利用する。" },
+                    { id: "03", tag: "成果物に対する責任", title: "成果物に対する自己責任", text: "生成AIの利用時に発生し得る社会的・倫理的問題を理解し、その成果物に対する責任は学習者本人にあることを認識する。" },
+                    { id: "04", tag: "事実検証と確認", title: "情報のファクトチェック", text: "生成AIが生成した成果物に誤った情報が含まれていないか確認し、信頼できる情報源を通じて事実を検証する。" },
+                    { id: "05", tag: "学問的誠実性の遵守", title: "AI引用情報の適切な表記", text: "生成AIを活用して作成された資料については、出所や生成方法、活用範囲などを明確に表示する。" },
+                    { id: "06", tag: "主体的な活用", title: "自分の視点を加えた主体的思考", text: "生成AIを使用する際、成果物を批判なしに受け入れるのではなく、分析的に検討し、自分自身の視点を反映させて能動的に思考する。" },
+                    { id: "07", tag: "誤用・乱用の防止", title: "過度なAI依存の防止", text: "生成AIの短所や限界を知り、学習や重要な意思決定のために生成AIに過度に依存しないよう注意する。" }
+                ]
+            },
+            en: {
+                badgeText: "Learner's Guide",
+                mainTitle: "Basic Principles of Generative AI in Teaching and Learning",
+                mainDesc: "Instructors and learners must deeply understand AI ethics and use technology wisely based on mutual trust. Please read the checklist below in your native language and make a pledge before starting your AI studies!",
+                principlesToggleBtnShow: "💡 Show All Detailed Teaching & Learning Principles",
+                principlesToggleBtnHide: "💡 Hide Basic Principles",
+                p1: "• 1. Instructors and learners must discuss how to use generative AI and comply with agreed terms.",
+                p2: "• 2. Check AI results critically, be aware of bias and errors, and use it with ethical responsibility.",
+                p3: "• 3. Understand how generative AI works and explore effective methods fitted to classes.",
+                p4: "• 4. Ensure AI use aligns with school values and educational goals, aiming for public benefit.",
+                p5: "• 5. Continuously build AI literacy to improve learning and teaching quality together.",
+                progressTitle: "Pledge Progress",
+                progressDesc: "Please touch and check all 7 ethical items to complete the check.",
+                pledgeFormTitle: "Pledge & Electronic Signature",
+                pledgeFormDesc: "Please write your name below and sign directly on the canvas using your finger or mouse.",
+                labelName: "Learner's Name / Name",
+                warningTitle: "Information",
+                warningText: "Your signature on this checklist signifies that you accept all ethical guidelines and pledge to take responsibility for any outcomes produced using generative AI.",
+                labelSignature: "Signature / Signature",
+                btnReset: "Reset Signature",
+                btnCancel: "Reset Form",
+                btnAgree: "I Agree & Complete Pledge",
+                footerCopyright: "© 2026 AI Instructor Portal. All Rights Reserved.",
+                footerSub: "Supporting multicultural immigrant women to learn AI with high standards of academic integrity and zero language barriers.",
+                certTitle: "Certificate of AI Ethics Oath",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "Learner: [NAME]",
+                certBody2: "Has successfully completed and agreed to all core guidelines in the 'Student Checklist for Wisely Using Generative AI' designed for multicultural learners.",
+                certLabelDate: "Issued Date / Date",
+                certLabelSign: "Learner's Signature / Signature",
+                certIssuer: "Generative AI Safe Learning Administration Office",
+                btnPrint: "Print Certificate / Save to PDF",
+                btnClose: "Close",
+                items: [
+                    { id: "01", tag: "Compliance with Standards", title: "Comply with Instructor's Guidelines", text: "Understand the guidelines provided by the instructor when using Generative AI, and comply with them during class activities and assignments." },
+                    { id: "02", tag: "Use as a Learning Aid", title: "Use Only as an Auxiliary Tool", text: "Understand the meaning and value of learning activities, and use Generative AI as an auxiliary tool to achieve learning goals without compromising that value." },
+                    { id: "03", tag: "Accountability for Outputs", title: "Be Accountable for Output Results", text: "Understand the social and ethical issues that may arise from using Generative AI, and acknowledge that the responsibility for the outcomes lies with the learner." },
+                    { id: "04", tag: "Fact-Checking and Verification", title: "Check Facts and Double Verify", text: "Check whether the outputs generated by Generative AI contain incorrect information, and verify the facts through reliable and trustworthy sources." },
+                    { id: "05", tag: "Academic Integrity", title: "Clearly Mark AI Sources", text: "Clearly indicate the sources, generation methods, and scope of utility for any materials produced using Generative AI." },
+                    { id: "06", tag: "Self-Directed Utilization", title: "Think Critically with Own Perspectives", text: "Rather than uncritically accepting AI outputs, review them analytically and reflect your own perspective to think actively." },
+                    { id: "07", tag: "Prevention of Misuse", title: "Avoid Over-Reliance", text: "Be aware of the disadvantages and limitations of Generative AI, and take care not to over-rely on it for learning or making important decisions." }
+                ]
+            },
+            mn: {
+                badgeText: "Суралцагчийн заавар",
+                mainTitle: "Генератив АI-ийг сургалтад ашиглах үндсэн зарчим",
+                mainDesc: "Багш, суралцагчид AI-ийн ёс зүйг сайтар ойлгож, харилцан итгэлцэлд тулгуурлан технологийг зөв ашиглах ёстой. Хичээл эхлэхээс өмнө дараах хуудсыг эх хэлээрээ уншиж баталгаажуулна уу!",
+                principlesToggleBtnShow: "💡 Үндсэн зарчмуудыг бүгдийг харах (дэлгэрэнгүй)",
+                principlesToggleBtnHide: "💡 Үндсэн зарчмыг хумих",
+                p1: "• 1. Багш суралцагч сургалтад AI ашиглах талаар хэлэлцэж, тохирсон дүрмийг мөрдөнө.",
+                p2: "• 2. AI-аас гарсан үр дүнг нухацтай хянаж, хариуцлагатайгаар ашиглана.",
+                p3: "• 3. Генератив AI-ийн ажиллах зарчмыг ойлгож, хичээлдээ үр дүнтэй ашиглах арга замыг хайна.",
+                p4: "• 4. AI-ийг ашиглах нь боловсролын зорилгод нийцэж буй эсэхийг ярилцаж, хөгжилд хувь нэмэр оруулна.",
+                p5: "• 5. Сургалтын чанарыг сайжруулахын тулд байнга AI-ийн мэдлэгээ хөгжүүлнэ.",
+                progressTitle: "Амлалтын явц",
+                progressDesc: "Ёс зүйн 7 заалтыг тус бүр дээр дарж идэвхжүүлнэ үү.",
+                pledgeFormTitle: "Амлалт болон Цахим гарын үсэг",
+                pledgeFormDesc: "Доор өөрийн нэрийг Монгол эсвэл Солонгос хэлээр бичиж, гараар болон хулганаар гарын үсэг зурна уу.",
+                labelName: "Суралцагчийн нэр / Name",
+                warningTitle: "Санамж",
+                warningText: "Энэхүү хяналтын хуудсанд гарын үсэг зурснаар та AI-ийг ашиглах үед ёс зүйн дүрмийг баримталж, гарсан үр дүнд хариуцлага хүлээнэ гэдгийг ухамсарлаж буй хэрэг юм.",
+                labelSignature: "Гарын үсэг / Signature",
+                btnReset: "Дахин зурах",
+                btnCancel: "Дахин эхлүүлэх",
+                btnAgree: "Зөвшөөрч, амлалт дуусгах",
+                footerCopyright: "© 2026 AI Instructor Portal. All Rights Reserved.",
+                footerSub: "Олон соёлт цагаач эмэгтэйчүүдэд хэлний бэрхшээлгүйгээр хиймэл оюун ухааныг сурч эзэмшихэд дэмжлэг үзүүлнэ.",
+                certTitle: "AI Ёс Зүйн Амлалтын Батламж",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "Суралцагч: [NAME]",
+                certBody2: "Генератив AI технологийг зөв зүйтэй ашиглах суралцагчийн хяналтын хуудасны бүх заалтыг зөвшөөрч, сургалтад ёс зүйтэй оролцохоо батлав.",
+                certLabelDate: "Олгосон огноо / Date",
+                certLabelSign: "Суралцагчийн гарын үсэг / Signature",
+                certIssuer: "Генератив AI Аюулгүй байдлын Төв",
+                btnPrint: "Батламж хэвлэх / PDF хадгалах",
+                btnClose: "Хаах",
+                items: [
+                    { id: "01", tag: "Стандартыг мөрдөх", title: "Багшийн зааврыг дагах", text: "Генератив AI-ийг ашиглахдаа багшийн зүгээс өгсөн зааварчилгааг сайтар судалж, хичээлийн үйл ажиллагаа болон даалгавар гүйцэтгэхдээ мөрдөнө." },
+                    { id: "02", tag: "Сургалтын туслах хэрэгсэл", title: "Зөвхөн туслах хэрэгслээр ашиглах", text: "Сургалтын үйл ажиллагааны утга учир, үнэ цэнийг ойлгож, түүнийг алдагдуулахгүйгээр сургалтын зорилгодоо хүрэх туслах хэрэгсэл болгон ашиглана." },
+                    { id: "03", tag: "Үр дүнгийн хариуцлага", title: "Өөрийн үр дүнд хариуцлага хүлээх", text: "Генератив AI-ийг ашиглах үед гарч болзошгүй нийгэм, ёс зүйн асуудлуудыг ойлгож, түүний үр дүнгийн хариуцлагыг суралцагч өөрөө хүлээнэ гэдгийг ухамсарлана." },
+                    { id: "04", tag: "Баримтыг шалгах", title: "Мэдээллийн үнэн зөвийг шалгах", text: "Генератив AI-ийн гаргасан үр дүнд буруу мэдээлэл байгаа эсэхийг хянаж, найдвартай эх сурвалжаар дамжуулан үнэ зөвийг баталгаажуулна." },
+                    { id: "05", tag: "Эрдэм шинжилгээний үнэнч байдал", title: "AI-ийн эх сурвалжийг тодорхой бичих", text: "Генератив AI-ийг ашиглан бэлтгэсэн материалд эх сурвалж, үүсгэсэн арга заавар, ашигласан хүрээг тодорхой тэмдэглэнэ." },
+                    { id: "06", tag: "Өөрийн удирдлагатай ашиглалт", title: "Өөрийн үзэл бодлыг тусган шүүлтүүртэй хандах", text: "Генератив AI-ийг ашиглахдаа үр дүнг шууд хүлээн авалгүйгээр, аналитик байдлаар хянаж, өөрийн үзэл бодлыг тусган идэвхтэй сэтгэнэ." },
+                    { id: "07", tag: "Буруу ашиглалтаас сэргийлэх", title: "AI-д хэт их найдахгүй байх", text: "Генератив AI-ийн сул тал болон хязгаарлагдмал байдлыг мэдэж, суралцах болон чухал шийдвэр гаргахад AI-д хэт их найдахгүй байхыг анхаарна." }
+                ]
+            },
+            de: {
+                badgeText: "Lernleitfaden",
+                mainTitle: "Grundprinzipien der Nutzung generativer KI für Lehren und Lernen",
+                mainDesc: "Lehrende und Lernende müssen die KI-Ethik tiefgreifend verstehen und die Technologie auf der Grundlage gegenseitigen Vertrauens weise nutzen. Bitte lesen Sie die Checkliste unten in Ihrer Muttersprache und geben Sie ein Versprechen ab, bevor Sie mit dem KI-Lernen beginnen!",
+                principlesToggleBtnShow: "💡 Alle grundlegenden Prinzipien anzeigen",
+                principlesToggleBtnHide: "💡 Grundprinzipien ausblenden",
+                p1: "• 1. Lehrende und Lernende müssen den Einsatz generativer KI diskutieren und vereinbarte Regeln einhalten.",
+                p2: "• 2. Lehrende und Lernende müssen KI-generierte Ergebnisse kritisch prüfen, sich möglicher Vorurteile bewusst sein und ethische Verantwortung übernehmen.",
+                p3: "• 3. Lehrende und Lernende müssen die Funktionsweise generativer KI verstehen und effektive, situationsgerechte Nutzungsmethoden erforschen.",
+                p4: "• 4. Diskutieren Sie, ob die KI-Nutzung mit den Zielen der Bildungseinrichtung übereinstimmt, und tragen Sie zur Entwicklung der akademischen Gemeinschaft bei.",
+                p5: "• 5. Nehmen Sie an den Bemühungen zur Verbesserung der Lehr- und Lernqualität teil, indem Sie kontinuierlich KI-Kompetenzen aufbauen.",
+                progressTitle: "Fortschritt der Verpflichtung",
+                progressDesc: "Bitte berühren Sie alle 7 ethischen Punkte, um den Vorgang abzuschließen.",
+                pledgeFormTitle: "Verpflichtung & Elektronische Signatur",
+                pledgeFormDesc: "Bitte schreiben Sie unten Ihren Namen und unterschreiben Sie direkt mit dem Finger oder der Maus auf dem Feld.",
+                labelName: "Name des Lernenden / Name",
+                warningTitle: "Information",
+                warningText: "Ihre Unterschrift auf dieser Checkliste bedeutet, dass Sie alle ethischen Richtlinien akzeptieren und sich verpflichten, die Verantwortung für alle KI-generierten Ergebnisse zu übernehmen.",
+                labelSignature: "Unterschrift / Signature",
+                btnReset: "Neu zeichnen",
+                btnCancel: "Formular zurücksetzen",
+                btnAgree: "Zustimmen & Verpflichtung abschließen",
+                footerCopyright: "© 2026 AI Instructor Portal. Alle Rechte vorbehalten.",
+                footerSub: "Unterstützung von Einwanderinnen beim ethischen Erlernen von KI ohne Sprachbarrieren.",
+                certTitle: "Zertifikat für KI-Ethik",
+                certSub: "Certificate of AI Ethics Oath",
+                certBody1: "Lernende(r): [NAME]",
+                certBody2: "Hat die 'Checkliste für Lernende zur sinnvollen Nutzung generativer KI' erfolgreich abgeschlossen und sich zur Einhaltung aller Kernrichtlinien verpflichtet.",
+                certLabelDate: "Ausstellungsdatum / Date",
+                certLabelSign: "Unterschrift / Signature",
+                certIssuer: "Zentrum für sichere Lehre und Lernen mit generativer KI",
+                btnPrint: "Zertifikat drucken / PDF",
+                btnClose: "Schließen",
+                items: [
+                    { id: "01", tag: "Einhaltung von Standards", title: "Richtlinien einhalten", text: "Machen Sie sich mit den Richtlinien des Dozenten vertraut und halten Sie diese bei Unterrichtsaktivitäten oder Aufgaben ein." },
+                    { id: "02", tag: "Nutzung als Lernhilfe", title: "Nur als Hilfsmittel nutzen", text: "Verstehen Sie den Wert von Lernaktivitäten und nutzen Sie generative KI als Hilfsmittel zur Erreichung von Lernzielen, ohne diesen Wert zu beeinträchtigen." },
+                    { id: "03", tag: "Verantwortung für Ergebnisse", title: "Eigene Verantwortung übernehmen", text: "Verstehen Sie die sozialen und ethischen Probleme, die durch die Nutzung generativer KI entstehen können, und erkennen Sie an, dass die Verantwortung für die Ergebnisse bei Ihnen liegt." },
+                    { id: "04", tag: "Faktenprüfung", title: "Informationen verifizieren", text: "Prüfen Sie, ob die von der generativen KI erstellten Ergebnisse falsche Informationen enthalten, und verifizieren Sie die Fakten anhand zuverlässiger Quellen." },
+                    { id: "05", tag: "Akademische Integrität", title: "KI-Quellen klar angeben", text: "Geben Sie die Quellen, Erstellungsmethoden und den Nutzungsumfang für alle Materialien, die mit generativer KI erstellt wurden, klar an." },
+                    { id: "06", tag: "Selbstgesteuerte Nutzung", title: "Kritisch denken", text: "Anstatt die Ergebnisse unkritisch zu akzeptieren, sollten Sie diese analytisch überprüfen und Ihre eigene Perspektive einbringen, um aktiv zu denken." },
+                    { id: "07", tag: "Vermeidung von Missbrauch", title: "Nicht übermäßig abhängig werden", text: "Seien Sie sich der Grenzen generativer KI bewusst und achten Sie darauf, sich beim Lernen oder bei wichtigen Entscheidungen nicht zu sehr auf sie zu verlassen." }
+                ]
+            }
+        };
+
+        // Current application state tracking
+        let currentLang = 'ko';
+        const checkedItems = new Set();
+        let isPrinciplesExpanded = false;
+
+        // Signature Canvas properties
+        let canvas, ctx;
+        let isDrawing = false;
+
+        // TTS (Text to Speech) functionality
+        function speakText(text, lang) {
+            if ('speechSynthesis' in window) {
+                // Cancel ongoing speak requests
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Map local translation codes to standard speech synthesizer locales
+                const voiceMap = {
+                    ko: 'ko-KR',
+                    vi: 'vi-VN',
+                    zh: 'zh-CN',
+                    km: 'km-KH', // Note: Cambodian TTS may vary based on OS/Device support, but fallback handles gracefully
+                    ja: 'ja-JP',
+                    en: 'en-US',
+                    mn: 'mn-MN',
+                    de: 'de-DE'
+                };
+                
+                utterance.lang = voiceMap[lang] || 'ko-KR';
+                utterance.rate = 0.95; // Slightly slower pace for language learners to comprehend easily
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Audio speech features are not supported on this browser.');
+            }
+        }
+
+        // Main multi-language rendering flow
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            // Render top text components
+            document.getElementById('badgeText').innerText = t.badgeText;
+            document.getElementById('mainTitle').innerText = t.mainTitle;
+            document.getElementById('mainDesc').innerText = t.mainDesc;
+            
+            // Toggle accordion states text
+            document.getElementById('principlesToggleBtn').innerText = isPrinciplesExpanded ? t.principlesToggleBtnHide : t.principlesToggleBtnShow;
+
+            // Render background principles
+            document.getElementById('p1').innerText = t.p1;
+            document.getElementById('p2').innerText = t.p2;
+            document.getElementById('p3').innerText = t.p3;
+            document.getElementById('p4').innerText = t.p4;
+            document.getElementById('p5').innerText = t.p5;
+
+            // Progress labels
+            document.getElementById('progressTitle').innerText = t.progressTitle;
+            document.getElementById('progressDesc').innerText = t.progressDesc;
+
+            // Form elements
+            document.getElementById('pledgeFormTitle').innerHTML = `<span class="text-indigo-600"><i class="fa-solid fa-pen-nib"></i></span> <span>${t.pledgeFormTitle}</span>`;
+            document.getElementById('pledgeFormDesc').innerText = t.pledgeFormDesc;
+            document.getElementById('labelName').innerText = t.labelName;
+            document.getElementById('warningTitle').innerText = t.warningTitle;
+            document.getElementById('warningText').innerText = t.warningText;
+            document.getElementById('labelSignature').innerText = t.labelSignature;
+            document.getElementById('btnReset').innerText = t.btnReset;
+            document.getElementById('btnCancel').innerText = t.btnCancel;
+            document.getElementById('btnAgree').innerText = t.btnAgree;
+            document.getElementById('learnerName').placeholder = t.labelName;
+
+            // Footer and Cert elements
+            document.getElementById('footerCopyright').innerText = t.footerCopyright;
+            document.getElementById('footerSub').innerText = t.footerSub;
+            document.getElementById('certTitle').innerText = t.certTitle;
+            document.getElementById('certSub').innerText = t.certSub;
+            document.getElementById('certBody2').innerText = t.certBody2;
+            document.getElementById('certLabelDate').innerText = t.certLabelDate;
+            document.getElementById('certLabelSign').innerText = t.certLabelSign;
+            document.getElementById('certIssuer').innerText = t.certIssuer;
+            document.getElementById('btnPrint').innerText = t.btnPrint;
+            document.getElementById('btnClose').innerText = t.btnClose;
+
+            // Render Checklist Cards dynamically
+            renderChecklist(t.items);
+            checkCompletion();
+        }
+
+        // Check list renderer
+        function renderChecklist(items) {
+            const container = document.getElementById('checklistContainer');
+            container.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const isChecked = checkedItems.has(item.id);
+                const activeCardStyle = isChecked ? 'border-indigo-200 bg-indigo-50/30' : 'border-slate-200 bg-white hover:border-slate-300';
+                const activeCheckStyle = isChecked ? 'bg-indigo-600 border-indigo-600 text-white scale-110' : 'border-slate-300 text-transparent';
+
+                const cardHtml = `
+                    <div id="card-${item.id}" onclick="toggleItem('${item.id}')" class="transition-all duration-300 border-2 rounded-2xl p-5 ${activeCardStyle} flex flex-col md:flex-row md:items-start md:justify-between gap-4 cursor-pointer relative group">
+                        <div class="flex items-start space-x-4">
+                            <!-- Custom Checklist Counter Badge -->
+                            <div class="hidden sm:flex shrink-0 w-12 h-12 rounded-xl bg-slate-100 text-slate-500 font-extrabold items-center justify-center text-sm tracking-wide group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-colors">
+                                ${item.id}
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <span class="text-[10px] uppercase tracking-wider font-extrabold text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-md">
+                                        ${item.tag}
+                                    </span>
+                                </div>
+                                <h4 class="text-sm font-bold text-slate-900 group-hover:text-indigo-900 transition-colors">${item.title}</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mt-1">${item.text}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Actions panel on card: Checkbox + Speaker icon -->
+                        <div class="flex items-center justify-end space-x-3 shrink-0 pt-2 md:pt-0 self-end md:self-center">
+                            <!-- Accessibility TTS play button -->
+                            <button type="button" onclick="event.stopPropagation(); speakText('${item.text}', '${currentLang}')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 transition-colors flex items-center justify-center focus:outline-none" title="TTS Read Out Loud">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                            </button>
+                            <!-- Custom Styled Checkbox -->
+                            <div id="check-${item.id}" class="w-9 h-9 rounded-full border-2 transition-all flex items-center justify-center ${activeCheckStyle}">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        // Check/Uncheck action on the list items
+        function toggleItem(id) {
+            if (checkedItems.has(id)) {
+                checkedItems.delete(id);
+            } else {
+                checkedItems.add(id);
+                // Mini-sound cue using Web Audio API if checked
+                playShortChime();
+            }
+
+            // Real-time animation of card wrapper and check box
+            const card = document.getElementById(`card-${id}`);
+            const check = document.getElementById(`check-${id}`);
+            
+            if (checkedItems.has(id)) {
+                card.className = "transition-all duration-300 border-2 rounded-2xl p-5 border-indigo-200 bg-indigo-50/30 flex flex-col md:flex-row md:items-start md:justify-between gap-4 cursor-pointer relative group";
+                check.className = "w-9 h-9 rounded-full border-2 transition-all flex items-center justify-center bg-indigo-600 border-indigo-600 text-white scale-110";
+            } else {
+                card.className = "transition-all duration-300 border-2 rounded-2xl p-5 border-slate-200 bg-white hover:border-slate-300 flex flex-col md:flex-row md:items-start md:justify-between gap-4 cursor-pointer relative group";
+                check.className = "w-9 h-9 rounded-full border-2 transition-all flex items-center justify-center border-slate-300 text-transparent";
+            }
+
+            updateProgress();
+            checkCompletion();
+        }
+
+        // Play a very quick, soft, pleasant synth tone for interactions using Web Audio
+        function playShortChime() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5 frequency
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08); // A5 frequency
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e) {}
+        }
+
+        // Update the visual representation of progress bar
+        function updateProgress() {
+            const count = checkedItems.size;
+            document.getElementById('completedCount').innerText = count;
+            
+            const percentage = (count / 7) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+        }
+
+        // Toggle standard instructions panel (Accordion)
+        function togglePrinciples() {
+            isPrinciplesExpanded = !isPrinciplesExpanded;
+            const panel = document.getElementById('principlesPanel');
+            const icon = document.getElementById('principlesToggleIcon');
+            const btnText = document.getElementById('principlesToggleBtn');
+            const t = translations[currentLang];
+
+            if (isPrinciplesExpanded) {
+                panel.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+                btnText.innerText = t.principlesToggleBtnHide;
+            } else {
+                panel.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+                btnText.innerText = t.principlesToggleBtnShow;
+            }
+        }
+
+        // Electronic signature draw setup
+        function initSignaturePad() {
+            canvas = document.getElementById('signaturePad');
+            ctx = canvas.getContext('2d');
+            
+            // Adjust canvas drawing coordinates based on actual dimensions
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Desktop events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // Mobile/Tablet touch events
+            canvas.addEventListener('touchstart', startDrawingTouch);
+            canvas.addEventListener('touchmove', drawTouch);
+            canvas.addEventListener('touchend', stopDrawing);
+        }
+
+        function resizeCanvas() {
+            // Keep drawing cache before resize
+            const backup = canvas.toDataURL();
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            
+            // Style canvas line brush settings
+            ctx.strokeStyle = '#1e3a8a'; // Deep blue signature
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            // Restore previous drawing if exists
+            const img = new Image();
+            img.src = backup;
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            ctx.beginPath();
+            const rect = canvas.getBoundingClientRect();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+            checkCompletion();
+        }
+
+        function startDrawingTouch(e) {
+            isDrawing = true;
+            ctx.beginPath();
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+            e.preventDefault();
+        }
+
+        function drawTouch(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+            ctx.stroke();
+            checkCompletion();
+            e.preventDefault();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            checkCompletion();
+        }
+
+        // Helper function to check if canvas signature is empty
+        function isCanvasBlank() {
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            return canvas.toDataURL() === blank.toDataURL();
+        }
+
+        // Reactive form validator
+        function checkCompletion() {
+            const isAllChecked = checkedItems.size === 7;
+            const nameField = document.getElementById('learnerName').value.trim();
+            const hasSignature = !isCanvasBlank();
+            const btn = document.getElementById('btnSubmit');
+
+            if (isAllChecked && nameField && hasSignature) {
+                // Enabled state
+                btn.removeAttribute('disabled');
+                btn.className = "w-full sm:w-auto px-8 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer hover:scale-[1.02] transform focus:outline-none";
+            } else {
+                // Disabled state
+                btn.setAttribute('disabled', 'true');
+                btn.className = "w-full sm:w-auto px-8 py-2.5 bg-slate-300 text-slate-500 rounded-xl font-bold text-sm shadow-md transition-all cursor-not-allowed focus:outline-none";
+            }
+        }
+
+        // Reset all application values back to state zero
+        function resetApp() {
+            checkedItems.clear();
+            document.getElementById('learnerName').value = '';
+            clearSignature();
+            updateProgress();
+            changeLanguage(currentLang);
+        }
+
+        // Oath validation submit flow
+        function submitOath() {
+            const t = translations[currentLang];
+            const name = document.getElementById('learnerName').value.trim();
+            
+            // Get raw drawing and export to certificate image
+            const signatureData = canvas.toDataURL();
+            document.getElementById('signatureImage').src = signatureData;
+
+            // Personalize completion certificate text
+            let personalizedBody1 = t.certBody1.replace("[NAME]", name);
+            document.getElementById('certNameDisplay').innerText = name;
+            
+            // Format dynamic date
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+            document.getElementById('certDateDisplay').innerText = dateStr;
+
+            // Trigger beautiful Canvas Confetti celebration
+            celebrateCompletion();
+
+            // Open Certificate Modal Panel
+            const modal = document.getElementById('certModal');
+            modal.classList.remove('hidden');
+        }
+
+        function celebrateCompletion() {
+            const duration = 2.5 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#6366f1', '#10b981', '#f59e0b']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#6366f1', '#10b981', '#f59e0b']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function closeCertModal() {
+            document.getElementById('certModal').classList.add('hidden');
+        }
+
+        // Initialize elements on load
+        window.onload = function() {
+            initSignaturePad();
+            changeLanguage('ko');
+        };
+    </script>
+</body>
+</html>
